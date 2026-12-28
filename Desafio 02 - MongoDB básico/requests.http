@@ -1,0 +1,35 @@
+@api = http://localhost:3000
+
+### Listar
+GET {{api}}/tasks
+
+### Filtrar por status (um ou vários, separados por vírgula)
+GET {{api}}/tasks?status=pending,in_progress
+
+### Filtrar por tag
+GET {{api}}/tasks?tag=estoque
+
+### Buscar por trecho do título
+GET {{api}}/tasks?title=leite
+
+### Cadastrar
+# @name nova
+POST {{api}}/tasks
+Content-Type: application/json
+
+{ "title": "Montar a vitrine de doces", "description": "Brigadeiros na frente", "tags": ["balcao", "doces"] }
+
+### Mudar o status da tarefa cadastrada acima
+PATCH {{api}}/tasks/{{nova.response.body._id}}/status
+Content-Type: application/json
+
+{ "status": "done" }
+
+### Remover a tarefa cadastrada acima
+DELETE {{api}}/tasks/{{nova.response.body._id}}
+
+### Erro de validação (400)
+POST {{api}}/tasks
+Content-Type: application/json
+
+{ "title": "", "status": "cancelled", "tags": "estoque" }
