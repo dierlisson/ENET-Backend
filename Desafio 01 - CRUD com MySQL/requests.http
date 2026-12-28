@@ -1,0 +1,31 @@
+@api = http://localhost:3000
+
+### Listar (com paginação, filtros e ordenação)
+GET {{api}}/products?page=1&limit=5&sort=price_asc
+
+### Filtrar por nome e categoria
+GET {{api}}/products?name=bolo&category=doce
+
+### Buscar por id
+GET {{api}}/products/1
+
+### Cadastrar
+POST {{api}}/products
+Content-Type: application/json
+
+{ "name": "Torta de limão", "category": "doce", "price": 13.90, "stock": 8 }
+
+### Atualizar
+PUT {{api}}/products/1
+Content-Type: application/json
+
+{ "name": "Espresso duplo", "category": "cafe", "price": 9.50, "stock": 90 }
+
+### Remover
+DELETE {{api}}/products/2
+
+### Erro de validação (400)
+POST {{api}}/products
+Content-Type: application/json
+
+{ "name": "", "category": "pizza", "price": 0, "stock": -1 }
