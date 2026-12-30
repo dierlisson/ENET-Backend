@@ -1,0 +1,35 @@
+@api = http://localhost:3000
+
+### Cadastrar
+# @name novo
+POST {{api}}/users
+Content-Type: application/json
+
+{ "name": "Ana Souza", "email": "ana@cafeteria.com", "role": "admin" }
+
+### Listar
+GET {{api}}/users
+
+### Filtrar por papel
+GET {{api}}/users?role=admin
+
+### Buscar o funcionário cadastrado acima
+GET {{api}}/users/{{novo.response.body.id}}
+
+### Atualizar
+PATCH {{api}}/users/{{novo.response.body.id}}
+Content-Type: application/json
+
+{ "role": "member" }
+
+### Mesma API com versão na rota
+GET {{api}}/v1/users
+
+### Erro de validação (400)
+POST {{api}}/users
+Content-Type: application/json
+
+{ "name": "", "email": "ana", "role": "gerente" }
+
+### Não encontrado (404)
+GET {{api}}/users/00000000-0000-4000-8000-000000000000
