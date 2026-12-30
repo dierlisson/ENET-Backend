@@ -7,7 +7,7 @@ Soluções dos 15 desafios da Formação Backend da Escola Nova Era Tech. Cada p
 | 01 | [CRUD com MySQL](Desafio%2001%20-%20CRUD%20com%20MySQL/) | ✅ Concluído |
 | 02 | [MongoDB básico](Desafio%2002%20-%20MongoDB%20b%C3%A1sico/) | ✅ Concluído |
 | 03 | [API com NestJS](Desafio%2003%20-%20API%20com%20NestJS/) | ✅ Concluído |
-| 04 | Docker básico | ⬜ Pendente |
+| 04 | [Docker básico](Desafio%2004%20-%20Docker%20b%C3%A1sico/) | ✅ Concluído |
 | 05 | Testes com Jest | ⬜ Pendente |
 | 06 | Relacionamentos SQL | ⬜ Pendente |
 | 07 | Rede social (MongoDB) | ⬜ Pendente |

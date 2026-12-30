@@ -1,0 +1,35 @@
+@base = http://localhost:3000
+
+### Saúde da API e do banco
+GET {{base}}/health
+
+### Cadastrar item
+# @name novo
+POST {{base}}/menu
+Content-Type: application/json
+
+{ "name": "Cappuccino", "category": "bebida", "priceInCents": 1200, "description": "Com canela" }
+
+### Listar
+GET {{base}}/menu
+
+### Filtrar
+GET {{base}}/menu?category=bebida&available=true
+
+### Buscar por id
+GET {{base}}/menu/{{novo.response.body.id}}
+
+### Atualizar
+PATCH {{base}}/menu/{{novo.response.body.id}}
+Content-Type: application/json
+
+{ "priceInCents": 1350, "available": false }
+
+### Remover
+DELETE {{base}}/menu/{{novo.response.body.id}}
+
+### Erro de validação (400)
+POST {{base}}/menu
+Content-Type: application/json
+
+{ "name": "X", "category": "almoço", "priceInCents": -1 }
